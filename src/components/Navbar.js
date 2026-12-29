@@ -61,7 +61,7 @@ function DecorativePixels() {
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const { openSettings } = useSettings();
+  const { openSettings, isNotFound } = useSettings();
   const [authenticated, setAuthenticated] = useState(false);
   const [userProfile, setUserProfile] = useState(null);
 
@@ -115,8 +115,9 @@ export default function Navbar() {
     router.push("/login");
   }
 
-  // Hide navbar on public/landing/auth/share routes
+  // Hide navbar on public/landing/auth/share routes and 404 page
   if (
+    isNotFound ||
     HIDDEN_ROUTES.includes(pathname) ||
     pathname.startsWith("/public/") ||
     pathname.startsWith("/share/") ||
@@ -128,7 +129,7 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className="relative z-50 backdrop-blur-lg"
+      className="mlj-global-chrome relative z-50 backdrop-blur-lg"
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}

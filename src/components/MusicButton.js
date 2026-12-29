@@ -4,7 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { useSettings } from "@/context/SettingsContext";
 
 export default function MusicButton() {
-  const { settings, isLoaded } = useSettings();
+  const { settings, isLoaded, isNotFound } = useSettings();
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
 
@@ -27,11 +27,14 @@ export default function MusicButton() {
 
   // Initialize playback state based on audioAutoplay setting once settings are loaded
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!isLoaded || isNotFound) return;
+    if (typeof document !== "undefined" && document.querySelector('[data-mlj-not-found="true"]')) {
+      return;
+    }
     if (settings.audioAutoplay) {
       setPlaying(true);
     }
-  }, [isLoaded, settings.audioAutoplay]);
+  }, [isLoaded, isNotFound, settings.audioAutoplay]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -83,11 +86,15 @@ export default function MusicButton() {
     }
   };
 
+  if (isNotFound) {
+    return null;
+  }
+
   return (
     <button
       onClick={toggle}
       aria-label={playing ? "Mute ambient sound" : "Play ambient sound"}
-      className="fixed bottom-5 right-5 z-50 w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-sm border text-lg cursor-pointer select-none transition-all duration-200"
+      className="mlj-global-chrome fixed bottom-5 right-5 z-50 w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-sm border text-lg cursor-pointer select-none transition-all duration-200"
       style={{
         backgroundColor: playing ? "rgba(218,165,32,0.18)" : "rgba(255,255,255,0.08)",
         borderColor: playing ? "rgba(218,165,32,0.35)" : "rgba(255,255,255,0.12)",

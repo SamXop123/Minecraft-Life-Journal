@@ -116,6 +116,7 @@ export function SettingsProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isNotFound, setIsNotFound] = useState(false);
 
   // Load settings from localStorage on mount
   useEffect(() => {
@@ -177,11 +178,13 @@ export function SettingsProvider({ children }) {
       settings,
       isLoaded,
       isSettingsOpen,
+      isNotFound,
       effectiveParticleEffect,
       activeTheme,
       openSettings,
       closeSettings,
       toggleSettings,
+      setIsNotFound,
       updateSettings,
       resetSettings,
     }),
@@ -189,6 +192,7 @@ export function SettingsProvider({ children }) {
       settings,
       isLoaded,
       isSettingsOpen,
+      isNotFound,
       effectiveParticleEffect,
       activeTheme,
       openSettings,

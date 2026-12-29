@@ -83,3 +83,8 @@
   image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
 }
+
+/* Hide global navbar & music button on custom 404 Not Found page */
+body:has([data-mlj-not-found="true"]) .mlj-global-chrome {
+  display: none !important;
+}
