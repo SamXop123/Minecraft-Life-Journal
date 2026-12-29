@@ -1,5 +1,35 @@
 # 🚀 Minecraft Life Journal — Release Notes & Changelog
 
+## 🎉 [2.2.0] - Collectible World Cards, World Search, Cover Photos & Minecraft Loading — 2026-12-29
+
+> **Minecraft Life Journal v2.2.0 adds shareable Collectible World Cards, instant World Search, custom World Cover Photos with OpenGraph link previews, auth flow polish, and a themed Minecraft XP loading screen!**
+
+### 🌟 Features & Highlights
+
+- **🃏 Collectible MLJ World Card (`MLJCardModal` & `MinecraftCardIcon`)**:
+  - Generate and preview collectible world summary cards directly from your world journal page.
+  - Custom handcrafted 16×16 pixel-art card deck emblem.
+
+- **🔍 World Search Overlay (`WorldSearchOverlay`)**:
+  - Fast interactive search overlay across memories and saved coordinates inside any world.
+
+- **🖼️ World Cover Photos & Link Previews**:
+  - Upload and manage custom cover photos (`coverImage`) on world cards, edit modals, and world banners.
+  - Refactored `/public/world/[id]` and `/share/[token]` with server-side OpenGraph metadata so shared links render rich cover previews.
+
+- **⏳ Authentic Minecraft Loading Screen (`MinecraftLoading`)**:
+  - Added bouncing 3D isometric grass block, segmented green XP progress bar (`LEVEL 1% → 100%`), and cycling Minecraft splash quotes across post-login pages (`/dashboard`, `/world/[id]`, `/profile`, `/companion`).
+
+- **🔥 Cozy Full-Page 404 Camp Scene (`not-found.js`)**:
+  - Replaced the default 404 error page with a full-viewport cozy Minecraft twilight campfire scene (pixel moon, twinkling stars, oak lantern post, pixel grass horizon, and warm rising embers) with global navbar and music controls cleanly hidden.
+
+- **🔐 Authentication & Maintenance Polish**:
+  - Refined registration, forgot-password, and reset-password flows.
+  - Upgraded core dependencies (`next` 16.5.0, `@tailwindcss/postcss` 4.3.5, `prettier` 3.9.8, `@tauri-apps/cli` 2.12.4).
+  - Updated Desktop Companion installers to **v2.2.0** (`MLJ.Companion_2.2.0_x64-setup.exe`, `MLJ.Companion_2.2.0_x64_en-US.msi`).
+
+---
+
 ## 🎉 [2.1.0] - Favorites Wall, Screenshot Lightbox & Smart Auto-Categorization — 2026-09-15
 
 > **Minecraft Life Journal v2.1.0 introduces the interactive Favorites Wall, full-screen Screenshot Lightbox, in-game chat auto-categorizer, coordinate editing, and companion reliability updates!**

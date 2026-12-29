@@ -478,7 +478,7 @@ export default function Home() {
                     </span>
                   </div>
                   <span className="text-[10px] font-mono text-amber-200/40">
-                    VERSION 2.1.0
+                    VERSION 2.2.0
                   </span>
                 </div>
 
