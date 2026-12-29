@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import PixelParticles from "@/components/PixelParticles";
+import MinecraftLoading, { useSmoothLoading } from "@/components/MinecraftLoading";
 import {
   Key,
   Copy,
@@ -32,6 +33,7 @@ export default function CompanionPage() {
   const router = useRouter();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { showLoader, isCompleting } = useSmoothLoading(loading);
 
   // Companion Integration State
   const [rawApiKey, setRawApiKey] = useState("");
@@ -162,24 +164,8 @@ export default function CompanionPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (loading) {
-    return (
-      <div
-        className="min-h-screen flex items-center justify-center"
-        style={{ backgroundColor: "#0c0703" }}
-      >
-        <motion.div
-          className="flex flex-col items-center gap-4"
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <div className="w-12 h-12 border-4 border-amber-500/30 border-t-amber-400 rounded-full animate-spin" />
-          <p className="text-amber-200/60 text-sm font-medium tracking-widest uppercase">
-            Loading Companion Info...
-          </p>
-        </motion.div>
-      </div>
-    );
+  if (showLoader) {
+    return <MinecraftLoading message="CONNECTING COMPANION INFO..." isCompleting={isCompleting} />;
   }
 
   return (

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import PixelParticles from "@/components/PixelParticles";
 import WorldCard from "@/components/WorldCard";
+import MinecraftLoading, { useSmoothLoading } from "@/components/MinecraftLoading";
 import { useSettings } from "@/context/SettingsContext";
 
 /* ─── Custom Font and Premium 3D Button Styles ─── */
@@ -103,6 +104,7 @@ export default function DashboardPage() {
   const { settings, activeTheme, effectiveParticleEffect } = useSettings();
   const [worlds, setWorlds] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showLoader, isCompleting } = useSmoothLoading(loading);
   const [showForm, setShowForm] = useState(false);
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -212,19 +214,8 @@ export default function DashboardPage() {
     };
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#1a1008" }}>
-        <motion.p
-          className="text-amber-200/60 text-lg"
-          style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}
-          animate={{ opacity: [0.4, 0.8, 0.4] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          Loading...
-        </motion.p>
-      </div>
-    );
+  if (showLoader) {
+    return <MinecraftLoading message="LOADING WORLDS..." isCompleting={isCompleting} />;
   }
 
   return (

@@ -19,6 +19,7 @@ import WorldSearchOverlay, { MinecraftSearchIcon } from "@/components/WorldSearc
 import ScreenshotLightbox from "@/components/ScreenshotLightbox";
 import FavoritesWallDrawer from "@/components/FavoritesWallDrawer";
 import FavoriteStarButton from "@/components/FavoriteStarButton";
+import MinecraftLoading, { useSmoothLoading } from "@/components/MinecraftLoading";
 import { compressImage } from "@/lib/utils/compressImage";
 import { Pencil, Star, Camera, Trash2, Loader2, Search } from "lucide-react";
 
@@ -78,6 +79,7 @@ export default function WorldDetailPage({ params }) {
   const [world, setWorld] = useState(null);
   const [memories, setMemories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showLoader, isCompleting } = useSmoothLoading(loading);
   const [error, setError] = useState("");
   const [isEditWorldOpen, setIsEditWorldOpen] = useState(false);
   const [showMemoryForm, setShowMemoryForm] = useState(false);
@@ -633,19 +635,8 @@ export default function WorldDetailPage({ params }) {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#1a1008" }}>
-        <motion.p
-          className="text-amber-200/60 text-lg"
-          style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}
-          animate={{ opacity: [0.4, 0.8, 0.4] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          Loading...
-        </motion.p>
-      </div>
-    );
+  if (showLoader) {
+    return <MinecraftLoading message="LOADING WORLD & MEMORIES..." isCompleting={isCompleting} />;
   }
 
   if (error) {

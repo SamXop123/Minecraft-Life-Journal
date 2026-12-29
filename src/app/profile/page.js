@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import PixelParticles from "@/components/PixelParticles";
 import EditProfileModal from "@/components/EditProfileModal";
+import MinecraftLoading, { useSmoothLoading } from "@/components/MinecraftLoading";
 import { 
   User, 
   Calendar, 
@@ -57,6 +58,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { showLoader, isCompleting } = useSmoothLoading(loading);
   const [showEdit, setShowEdit] = useState(false);
   
 
@@ -114,24 +116,8 @@ export default function ProfilePage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (loading) {
-    return (
-      <div
-        className="min-h-screen flex items-center justify-center"
-        style={{ backgroundColor: "#0c0703" }}
-      >
-        <motion.div 
-          className="flex flex-col items-center gap-4"
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <div className="w-12 h-12 border-4 border-amber-500/30 border-t-amber-400 rounded-full animate-spin" />
-          <p className="text-amber-200/60 text-sm font-medium tracking-widest uppercase">
-            Loading Data...
-          </p>
-        </motion.div>
-      </div>
-    );
+  if (showLoader) {
+    return <MinecraftLoading message="LOADING PLAYER PROFILE..." isCompleting={isCompleting} />;
   }
 
   if (!profile) {
